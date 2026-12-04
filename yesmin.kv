@@ -1,0 +1,288 @@
+#:import dp kivy.metrics.dp
+
+<Bubble>:
+    adaptive_height: True
+    padding: dp(10), dp(4)
+    MDCard:
+        adaptive_size: True
+        orientation: 'vertical'
+        padding: dp(14), dp(10)
+        spacing: dp(4)
+        radius: [dp(18), dp(18), dp(4), dp(18)] if root.mine else [dp(18), dp(18), dp(18), dp(4)]
+        md_bg_color: (0.62, 0.22, 0.82, 0.92) if root.mine else (1, 1, 1, 0.10)
+        line_color: 1, 1, 1, 0.14
+        elevation: 0
+        pos_hint: {'right': 1} if root.mine else {'x': 0}
+        MDLabel:
+            text: root.text
+            markup: True
+            size_hint: None, None
+            text_size: root.width * 0.74, None
+            size: self.texture_size
+            theme_text_color: 'Custom'
+            text_color: 1, 1, 1, 1
+        MDFlatButton:
+            text: 'Save snippet'
+            theme_text_color: 'Custom'
+            text_color: 1, 0.7, 0.9, 1
+            size_hint: None, None
+            size: dp(130), (dp(36) if root.code else 0)
+            opacity: 1 if root.code else 0
+            disabled: not root.code
+            on_release: app.save_snippet()
+
+<SplashScreen>:
+    name: 'splash'
+    on_enter: app.splash_done()
+    MDFloatLayout:
+        canvas.before:
+            Color:
+                rgba: 1, 1, 1, 1
+            Rectangle:
+                texture: app.grad
+                pos: self.pos
+                size: self.size
+        Image:
+            source: 'assets/avatar.png'
+            size_hint: None, None
+            size: dp(150), dp(150)
+            pos_hint: {'center_x': .5, 'center_y': .58}
+        MDLabel:
+            text: 'Yesmin AI'
+            halign: 'center'
+            font_style: 'H4'
+            theme_text_color: 'Custom'
+            text_color: 1, 1, 1, 1
+            size_hint_y: None
+            height: dp(48)
+            pos_hint: {'center_x': .5, 'center_y': .42}
+
+<MainScreen>:
+    name: 'main'
+    MDFloatLayout:
+        canvas.before:
+            Color:
+                rgba: 1, 1, 1, 1
+            Rectangle:
+                texture: app.grad
+                pos: self.pos
+                size: self.size
+        MDBottomNavigation:
+            panel_color: 0.07, 0.03, 0.13, 0.97
+            text_color_active: 1, 0.55, 0.85, 1
+            text_color_normal: 1, 1, 1, 0.55
+            selected_color_background: 1, 1, 1, 0.08
+            use_text: True
+
+            MDBottomNavigationItem:
+                name: 'chat'
+                text: 'Chat'
+                icon: 'message-text'
+                MDBoxLayout:
+                    orientation: 'vertical'
+                    padding: 0, dp(24), 0, 0
+                    MDBoxLayout:
+                        size_hint_y: None
+                        height: dp(76)
+                        padding: dp(12), dp(4)
+                        spacing: dp(12)
+                        FloatLayout:
+                            size_hint: None, None
+                            size: dp(66), dp(66)
+                            Image:
+                                id: avatar
+                                source: 'assets/avatar.png'
+                                size_hint: None, None
+                                size: dp(52), dp(52)
+                                pos_hint: {'center_x': .5, 'center_y': .5}
+                        MDBoxLayout:
+                            orientation: 'vertical'
+                            padding: 0, dp(12), 0, 0
+                            MDLabel:
+                                text: 'Yesmin'
+                                font_style: 'H6'
+                                theme_text_color: 'Custom'
+                                text_color: 1, 1, 1, 1
+                            MDLabel:
+                                id: status
+                                text: 'online'
+                                font_style: 'Caption'
+                                theme_text_color: 'Custom'
+                                text_color: 1, 0.7, 0.9, 1
+                        MDIconButton:
+                            icon: 'microphone'
+                            pos_hint: {'center_y': .5}
+                            md_bg_color: 0.75, 0.3, 0.9, 1
+                            on_release: app.mic()
+                    MDScrollView:
+                        size_hint_y: None
+                        height: dp(44)
+                        do_scroll_y: False
+                        MDBoxLayout:
+                            adaptive_width: True
+                            spacing: dp(8)
+                            padding: dp(8), 0
+                            MDFillRoundFlatButton:
+                                text: 'Joke'
+                                md_bg_color: 1, 1, 1, 0.14
+                                on_release: app.send('Ek mazedaar chhota joke sunao')
+                            MDFillRoundFlatButton:
+                                text: 'Shayari'
+                                md_bg_color: 1, 1, 1, 0.14
+                                on_release: app.send('Ek 4 line ki pyaari Hindi shayari sunao (Roman script)')
+                            MDFillRoundFlatButton:
+                                text: 'Motivation'
+                                md_bg_color: 1, 1, 1, 0.14
+                                on_release: app.send('Mujhe thodi motivation do')
+                            MDFillRoundFlatButton:
+                                text: 'Code mode'
+                                md_bg_color: 1, 1, 1, 0.14
+                                on_release: app.send('code mode')
+                            MDFillRoundFlatButton:
+                                text: 'Memory?'
+                                md_bg_color: 1, 1, 1, 0.14
+                                on_release: app.send('Yesmin, mujhe kya yaad hai?')
+                    MDScrollView:
+                        id: scroll
+                        MDBoxLayout:
+                            id: chat_box
+                            orientation: 'vertical'
+                            adaptive_height: True
+                            padding: dp(4)
+                            spacing: dp(2)
+                    MDBoxLayout:
+                        size_hint_y: None
+                        height: dp(68)
+                        padding: dp(8)
+                        spacing: dp(6)
+                        MDTextField:
+                            id: input
+                            hint_text: 'Yesmin se kuch bolo...'
+                            mode: 'round'
+                            multiline: False
+                            text_color_normal: 1, 1, 1, 1
+                            text_color_focus: 1, 1, 1, 1
+                            line_color_normal: 1, 1, 1, 0.3
+                            on_text_validate: app.send()
+                        MDIconButton:
+                            icon: 'send'
+                            pos_hint: {'center_y': .5}
+                            md_bg_color: 0.85, 0.3, 0.75, 1
+                            on_release: app.send()
+
+            MDBottomNavigationItem:
+                name: 'stocks'
+                text: 'Stocks'
+                icon: 'chart-line'
+                MDScrollView:
+                    MDBoxLayout:
+                        orientation: 'vertical'
+                        adaptive_height: True
+                        padding: dp(16), dp(40), dp(16), dp(16)
+                        spacing: dp(12)
+                        MDLabel:
+                            text: 'Stock Analysis'
+                            font_style: 'H5'
+                            adaptive_height: True
+                        MDTextField:
+                            id: ticker
+                            hint_text: 'Ticker (RELIANCE, TCS, AAPL, BTC)'
+                            mode: 'rectangle'
+                        MDRaisedButton:
+                            id: market_btn
+                            text: 'Market: NSE'
+                            on_release: app.open_market_menu()
+                        MDRaisedButton:
+                            text: 'Analyze'
+                            md_bg_color: 0.75, 0.3, 0.9, 1
+                            on_release: app.stock_go()
+                        MDCard:
+                            adaptive_height: True
+                            padding: dp(14)
+                            md_bg_color: 1, 1, 1, 0.08
+                            line_color: 1, 1, 1, 0.14
+                            elevation: 0
+                            radius: [dp(18)]
+                            MDLabel:
+                                id: stock_voice
+                                text: 'Ticker daalo, main dekh leti hu.'
+                                adaptive_height: True
+                        MDLabel:
+                            id: stock_data
+                            text: ''
+                            adaptive_height: True
+                            font_style: 'Caption'
+
+            MDBottomNavigationItem:
+                name: 'memory'
+                text: 'Memory'
+                icon: 'brain'
+                on_tab_press: app.refresh_memory()
+                MDScrollView:
+                    MDBoxLayout:
+                        orientation: 'vertical'
+                        adaptive_height: True
+                        padding: dp(16), dp(40), dp(16), dp(16)
+                        spacing: dp(12)
+                        MDLabel:
+                            text: 'Mood (last 7 days)'
+                            font_style: 'H6'
+                            adaptive_height: True
+                        MoodChart:
+                            id: chart
+                            size_hint_y: None
+                            height: dp(120)
+                        MDBoxLayout:
+                            adaptive_height: True
+                            spacing: dp(6)
+                            MDRaisedButton:
+                                text: '1'
+                                on_release: app.log_mood(1)
+                            MDRaisedButton:
+                                text: '2'
+                                on_release: app.log_mood(2)
+                            MDRaisedButton:
+                                text: '3'
+                                on_release: app.log_mood(3)
+                            MDRaisedButton:
+                                text: '4'
+                                on_release: app.log_mood(4)
+                            MDRaisedButton:
+                                text: '5'
+                                on_release: app.log_mood(5)
+                        MDLabel:
+                            text: 'Facts (yaad rakha hua)'
+                            font_style: 'H6'
+                            adaptive_height: True
+                        MDLabel:
+                            id: facts_lbl
+                            text: ''
+                            adaptive_height: True
+                        MDLabel:
+                            text: 'Reminders'
+                            font_style: 'H6'
+                            adaptive_height: True
+                        MDLabel:
+                            id: rem_lbl
+                            text: ''
+                            adaptive_height: True
+                        MDLabel:
+                            text: 'Notes'
+                            font_style: 'H6'
+                            adaptive_height: True
+                        MDLabel:
+                            id: notes_lbl
+                            text: ''
+                            adaptive_height: True
+
+            MDBottomNavigationItem:
+                name: 'settings'
+                text: 'Settings'
+                icon: 'cog'
+                MDScrollView:
+                    MDBoxLayout:
+                        id: settings_box
+                        orientation: 'vertical'
+                        adaptive_height: True
+                        padding: dp(16), dp(40), dp(16), dp(24)
+                        spacing: dp(10)

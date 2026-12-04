@@ -1,0 +1,19 @@
+{
+  "whatsapp":   {"package": "com.whatsapp", "activity": "com.whatsapp.Main"},
+  "instagram":  {"package": "com.instagram.android", "activity": "com.instagram.android.activity.MainTabActivity"},
+  "x":          {"package": "com.twitter.android", "activity": ""},
+  "twitter":    {"package": "com.twitter.android", "activity": ""},
+  "youtube":    {"package": "com.google.android.youtube", "activity": ""},
+  "spotify":    {"package": "com.spotify.music", "activity": ""},
+  "gaana":      {"package": "com.gaana", "activity": ""},
+  "chrome":     {"package": "com.android.chrome", "activity": ""},
+  "gmail":      {"package": "com.google.android.gm", "activity": ""},
+  "maps":       {"package": "com.google.android.apps.maps", "activity": ""},
+  "telegram":   {"package": "org.telegram.messenger", "activity": ""},
+  "facebook":   {"package": "com.facebook.katana", "activity": ""},
+  "snapchat":   {"package": "com.snapchat.android", "activity": ""},
+  "settings":   {"package": "com.android.settings", "activity": ""},
+  "phonepe":    {"package": "com.phonepe.app", "activity": ""},
+  "gpay":       {"package": "com.google.android.apps.nbu.paisa.user", "activity": ""},
+  "termux":     {"package": "com.termux", "activity": ""}
+}

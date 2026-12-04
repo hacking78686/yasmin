@@ -1,0 +1,7 @@
+# Dev / Termux testing (python cli.py). The APK uses the list in buildozer.spec.
+requests
+cryptography
+# Only needed on a desktop to preview the UI:
+kivy==2.3.0
+kivymd==1.2.0
+pillow
